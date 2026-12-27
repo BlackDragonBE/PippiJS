@@ -1,0 +1,5 @@
+node_modules/
+work/
+site/bundle.js
+tools/projectorrays.exe
+__pycache__/
