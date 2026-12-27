@@ -42,7 +42,7 @@ export class Director {
     this.returns = []
     this.movieName = ''
     this.frame = 0
-    this.loading = false
+    this.loading = true // until the first movie is there
     this.halted = false
     this.acc = 0
     this.fps = 8

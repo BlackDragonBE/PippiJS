@@ -254,7 +254,7 @@ export class Stage extends Phaser.Scene {
   update (time, delta) {
     const director = this.director
     director.update(Math.min(delta, 100))
-    if (director.loading || !director.data) return
+    if (director.loading) return
     if (this.movie !== director.movieName) {
       this.movie = director.movieName
       for (const layer of this.trails) layer?.clear().render()

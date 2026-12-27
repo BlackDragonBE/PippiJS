@@ -28,6 +28,12 @@ test('every movie runs without script errors', async () => {
   expect(game.errors).toEqual([])
 }, 60000)
 
+test('frames that pass before the first movie has loaded do nothing', () => {
+  const game = createGame()
+  game.update(1000)
+  expect(game.errors).toEqual([])
+})
+
 test('a story page shows its Dutch text', async () => {
   const game = await boot()
   await open(game, 'SVIL1', 1, 10)
@@ -71,8 +77,8 @@ test('the pancake game throws pancakes, takes keys and comes back after a miss',
   expect(await run(game, 30, () => game.G.t_cake.mystate === 1)).toBe(true)
   const direction = game.G.n_dir
   game.keyDown('\x1c') // left arrow: every key turns the monkey round
-  await run(game, 0.5)
-  expect(game.G.n_dir).not.toBe(direction)
+  // Stop at the turn: the monkey turns back by himself at a wall.
+  expect(await run(game, 0.5, () => game.G.n_dir !== direction)).toBe(true)
   expect(await run(game, 60, () => game.frame >= 139 && game.frame <= 178)).toBe(true) // the horse passes
   expect(await run(game, 30, () => game.frame < 77)).toBe(true) // and `play done` returns to the game
   expect(game.errors).toEqual([])
